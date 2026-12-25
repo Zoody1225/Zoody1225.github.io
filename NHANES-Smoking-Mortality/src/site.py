@@ -39,7 +39,7 @@ def chart(key,title,xlabel,ylabel):
         elif key=='PR':y,x,_=precision_recall_curve(pred.death_10y,pred[m])
         else:
             a=cal[cal.model==m];x,y=a.predicted,a.observed
-        pts=list(dict.fromkeys([]))
+        pts=[]
         for u,w in zip(x,y):
             pair=f'{53+355*u:.1f},{241-220*w:.1f}'
             if not pts or pts[-1]!=pair:pts.append(pair)
@@ -58,7 +58,7 @@ art='<svg class="art" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid slice"
 def start(title,links):
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{style}</style></head><body id="top"><header><nav>{brand}<div class="links">'+''.join(f'<a href="{url}">{name}</a>' for url,name in links)+'</div></nav></header>'
 def project():
-    html=start('Smoking and mortality | NHANES 2005–2006',[('#overview','Overview'),('#data','Data'),('#stats','Statistics'),('#models','Models'),('#performance','Performance'),('#interpret','Interpretation'),('#resources','Resources'),('../index.html','Profile ↗')])
+    html=start('Smoking and mortality | NHANES 2005–2006',[('#overview','Overview'),('#data','Data'),('#stats','Statistics'),('#models','Models'),('#performance','Performance'),('#interpret','Interpretation'),('#resources','Resources'),('https://zoody1225.github.io/','Profile ↗')])
     html+=f"""<div class="hero">{art}<div class="wrap"><div class="kicker">NHANES 2005–2006　 /　 Cohort study</div>
 <h1>Smoking Status and<br>10-Year All-Cause Mortality</h1><p>Association Analysis and Predictive Modeling Using NHANES 2005–2006</p></div></div><main>
 <div class="metrics">"""
@@ -99,7 +99,7 @@ def project():
     html+='<section id="interpret"><div class="kicker">05 / Model interpretation</div><h2>Age was the strongest predictor</h2><div class="pair"><article><h3>Random forest · permutation importance</h3>'+bars([nice(x) for x in imp.feature],imp['drop'],'.4f')+'<p class="note">Mean decrease in ROC-AUC across 20 permutations.</p></article><article class="zoom" tabindex="0" role="button" aria-label="Enlarge SHAP plot"><h3>SHAP contributions <small>↗</small></h3><img src="shap.png" alt="Random forest SHAP beeswarm: age shows the widest spread of contributions"></article></div>'
     html+='<details open><summary>Logistic regression coefficients</summary>'+bars([nice(x) for x in coef.term],coef.coef,'+.3f')+'<p class="note">Continuous inputs were standardized. Reference groups: female, Mexican American, above high school and current smokers. Blue bars indicate negative coefficients.</p></details><p class="note">Higher ages generally shifted forest predictions toward greater mortality. Predictive importance does not imply causality.</p></section>'
     html+='<section><div class="kicker">06 / Discussion and conclusions</div><h2>Association and prediction answer different questions</h2><p>After adjustment, current and former smokers had higher odds of death than never smokers. Smoking added modest predictive value. Logistic regression had slightly better discrimination and a lower Brier score than the random forest.</p><p>This observational study used self-reported smoking at one time point in one survey cycle. The association analysis accounted for the complex sampling design. The prediction models were evaluated internally and have not been externally validated.</p></section>'
-    html+='<footer id="resources"><h3>Resources</h3><div class="actions"><a href="'+repo+'/src">View Source Code ↗</a><a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2005">NHANES Data Source ↗</a><a href="https://www.cdc.gov/nchs/data-linkage/mortality-public.htm">Mortality files ↗</a><a href="../index.html">Back to Personal Website</a>'+('<a class="btn" href="report.pdf" download>Download PDF Report ↓</a>' if (out/'report.pdf').is_file() else '')+'</div></footer></main>'
+    html+='<footer id="resources"><h3>Resources</h3><div class="actions"><a href="'+repo+'/src">View Source Code ↗</a><a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2005">NHANES Data Source ↗</a><a href="https://www.cdc.gov/nchs/data-linkage/mortality-public.htm">Mortality files ↗</a><a href="https://zoody1225.github.io/">Back to Personal Website</a>'+('<a class="btn" href="report.pdf" download>Download PDF Report ↓</a>' if (out/'report.pdf').is_file() else '')+'</div></footer></main>'
     html+="""<dialog><button>Close ×</button><div></div></dialog><script>
 let d=document.querySelector('dialog');d.querySelector('button').onclick=()=>d.close();
 for(const c of document.querySelectorAll('.zoom')){c.onclick=()=>{d.querySelector('div').innerHTML=c.innerHTML;d.showModal()};c.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();c.click()}}}
@@ -107,3 +107,4 @@ for(const a of document.querySelectorAll('nav a'))a.addEventListener('click',()=
 </script></body></html>"""
     (out/'index.html').write_text(html,encoding='utf8')
 if __name__=='__main__':project()
+

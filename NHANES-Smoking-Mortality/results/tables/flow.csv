@@ -1,0 +1,9 @@
+step,remaining,excluded
+All,10348,0
+Age >=20,4979,5369
+Eligible,4977,2
+Valid mortality status,4977,0
+Valid MEC months,4771,206
+Known 10y outcome,4771,0
+Known smoking,4767,4
+Positive MEC weight,4767,0

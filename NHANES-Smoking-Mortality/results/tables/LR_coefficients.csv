@@ -1,0 +1,15 @@
+term,coef
+numeric__Age,2.040734699742553
+numeric__BMI,-0.1124022358698244
+numeric__SBP,0.05829166482901501
+numeric__DBP,0.04028014122864364
+numeric__WBC,0.28267586159193325
+categorical__Sex_Male,0.19622594188036493
+categorical__Race_NH Black,0.6312623828473859
+categorical__Race_NH White,0.4761480139253398
+categorical__Race_Other Hispanic,-0.8777732688356088
+categorical__Race_Other or mixed,0.0013973836902513247
+categorical__Education_Below HS,0.5848233161014831
+categorical__Education_HS or GED,0.19640417744102937
+categorical__Smoking_Former,-0.27249033203636247
+categorical__Smoking_Never,-0.5955734519480105
