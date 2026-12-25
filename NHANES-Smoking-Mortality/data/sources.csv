@@ -1,0 +1,7 @@
+file,url,bytes,sha256
+DEMO_D.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DEMO_D.xpt,3566560,bf9cc79cce501b2fbe5aa8d5b403b618548d02d4aefeb528335cdd9f4c40a3af
+SMQ_D.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/SMQ_D.xpt,2578880,ef82433aca1a36ba2310a624ccdbaf195e2a258a88af0f284ef2a58d36be3011
+BMX_D.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BMX_D.xpt,2153760,a52909be94cf825ba8a65477a9528603576fd5fbf3abadd72549a3f15c88566e
+BPX_D.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BPX_D.xpt,2233440,aed2f33909986e1ff0e3d58ad35795741ee90b1d146420ccbc4c5fff9436c0e9
+CBC_D.xpt,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/CBC_D.xpt,1589600,06c68d5d40146dd606ffeb038dee1295f9a9f63009033bd78a14e0636717aad7
+NHANES_2005_2006_MORT_2019_PUBLIC.dat,https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/NHANES_2005_2006_MORT_2019_PUBLIC.dat,506774,69388ea13a4f395f29d9d21bc51941b9759003490d4b00f6ff12a1bc5f8dba5c

@@ -1,0 +1,7 @@
+data/raw/
+data/processed/
+results/models/
+results/tables/predictions.csv
+__pycache__/
+.venv/
+.ipynb_checkpoints/
